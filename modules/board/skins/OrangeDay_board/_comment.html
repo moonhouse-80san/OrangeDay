@@ -33,6 +33,7 @@
 								<span cond="!$comment->member_srl && !$comment->homepage" class="name">{$comment->getNickName()}</span>
 								<a cond="$comment->member_srl" href="#popup_menu_area" class="member_{$comment->member_srl} name" onclick="return false">{$comment->getNickName()}</a>
 								<span class="ip"  cond="$mi->read_meta_ip == 'use'">{$comment->getIpaddress()}</span>
+								<small cond="!$mi->flag_user ==''" class="m_no">{IPFlag::getCountryCode($oDocument->variables['ipaddress'])}</small>
 								<span class="date">{getTimeGap($comment->get('regdate'), "Y.m.d a h:i")}</span>
 								<span class="od_link"><a href="{$oDocument->getUrl()}#comment_{$comment->comment_srl}" class="copy_comment_url"><i class='bx bx-copy'></i> #comment_{$comment->comment_srl}</a></span>
 								<a cond="$comment->isGranted()||!$comment->get('member_srl')" href="{getUrl('act','dispBoardModifyComment','comment_srl',$comment->comment_srl)}" class="modify" rel="nofollow"><i class='bx bxs-eraser'></i> {$lang->cmd_modify}</a>
@@ -70,11 +71,28 @@
 									{$comment->getContent(false)|noescape}
 									<include target="opt_read/_read_opt_com_download.html" cond="$mi->read_download == 'use'" />
 								</div>
+
+								<!--// 글 리액션 -->
+								<block cond="!$mi->reaction == ''">
+									{@
+										$da_reaction_id = '';
+										if(class_exists('\Rhymix\Modules\Da_reaction\Src\ModuleBase') && class_exists('\Rhymix\Modules\Da_reaction\Src\ReactionHelper') && \Rhymix\Modules\Da_reaction\Src\ModuleBase::getPartConfig(intval($comment->get('module_srl')))->isEnable()):
+											$da_reaction_id = \Rhymix\Modules\Da_reaction\Src\ReactionHelper::generateIdByItem($comment);
+										endif;
+									}
+									<!--@if($da_reaction_id != '')-->
+										<div class="da-reaction" x-da-reaction-print x-data="daReaction('{$da_reaction_id}', { button: false, placement: 'prepend' })" style="float:right; margin-left:5px">
+											<span x-bind="daReactionButton" class="pr_tooltip" pr_color="dark" pr_position="top_right" title="리엑션을 이모티콘으로 표시합니다." style="padding:5px 0 0 0"><i class="fa-regular fa-thumbs-up" style="color:#f60; font-size:12px"></i></span>
+										</div>
+									<!--@end-->
+								</block>
+
 								<div class="meta">
 									<a cond="!$comment->member_srl && $comment->homepage" href="{$comment->getHomepageUrl()}" rel="nofollow noopener"  class="name">{$comment->getNickName()}</a>
 									<span cond="!$comment->member_srl && !$comment->homepage" class="name">{$comment->getNickName()}</span>
 									<a cond="$comment->member_srl" href="#popup_menu_area" class="member_{$comment->member_srl} name" onclick="return false">{$comment->getNickName()}</a>
-									<span class="ip"  cond="$mi->read_meta_ip == 'use'">{$comment->getIpaddress()}</span>
+									<span class="ip" cond="$mi->read_meta_ip == 'use'">{$comment->getIpaddress()}</span>
+									<small cond="!$mi->flag_user ==''" class="m_no">{IPFlag::getCountryCode($oDocument->variables['ipaddress'])}</small>
 									<span class="date">{getTimeGap($comment->get('regdate'), "Y.m.d a h:i")}</span>
 
 									<span class="od_link"><a href="{$oDocument->getUrl()}#comment_{$comment->comment_srl}" class="copy_comment_url"><i class='bx bx-copy'></i> #comment_{$comment->comment_srl}</a></span>
@@ -88,8 +106,6 @@
 									'{getUrl('act','dispBoardReplyComment','comment_srl',$comment->comment_srl)}')
 									<!--@end-->;return false;"><i class='bx bx-subdirectory-right' ></i> 댓글</a>
 									<!--@end-->
-
-
 								</div>
 							</div>
 						</div>
@@ -147,6 +163,7 @@
 									<span cond="!$comment->member_srl && !$comment->homepage" class="author">{$comment->getNickName()}</span>
 									<a cond="$comment->member_srl" href="#popup_menu_area" class="member_{$comment->member_srl} author" onclick="return false">{$comment->getNickName()}</a>
 									<span class="od_ip"  cond="$mi->read_meta_ip == 'use'">({$comment->getIpaddress()})</span>
+									<small cond="!$mi->flag_user ==''" class="m_no">{IPFlag::getCountryCode($oDocument->variables['ipaddress'])}</small>
 									<span class="od_date">{getTimeGap($comment->get('regdate'), "Y.m.d a h:i")}</span>
 									<span class="od_link"><a href="{$oDocument->getUrl()}#comment_{$comment->comment_srl}" class="copy_comment_url"><i class='bx bx-copy'></i> #comment_{$comment->comment_srl}</a></span>
 								</div>

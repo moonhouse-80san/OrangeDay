@@ -83,10 +83,10 @@
 			</div>
 
 			<div class="NameDate">
-				<span cond="$list_config['nick_name']"><a href="#popup_menu_area" class="member_{$document->get('member_srl')}" onclick="return false;">{$document->getNickName()}</a></span></br>
+				<span cond="$list_config['nick_name']"><a href="#popup_menu_area" class="member_{$document->get('member_srl')}" onclick="return false;">{$document->getNickName()}</a></span>
+				<small cond="!$mi->flag_user =='' && $grant->is_admin" class="m_no">{IPFlag::getCountryCode($document->variables['ipaddress'])}</small></br>
 				<span cond="$list_config['regdate']" class="color"><b>{$document->getRegdate("M d Y")}</b></span>
 			</div>
-
 			<!--// 종료버턴 / D-Day 확장변수 설정 -->
 			<div cond="!$mi->profile_img || $list_config['nick_name'] || $list_config['regdate']" class="EndButton">
 				<include target="d_day.html" />
@@ -112,11 +112,12 @@
 				</div>
 
 				<!--// 태그 -->
-				<div cond="!$mi->Tag_view==''" class="tag mt">
+				<div cond="$mi->Tag_view!=''" class="tag mt">
 					{@
 					$tagModel = &getModel('tag');
-					$args->document_srl = $document->document_srl;
-					$tag_list = $tagModel->getDocumentsTagList($args);
+					$oTagArgs = new stdClass();
+					$oTagArgs->document_srl = $document->document_srl;
+					$tag_list = $tagModel->getDocumentsTagList($oTagArgs);
 					}
 					<label cond="$tag_list->data">
 						<block loop="$tag_list->data=>$k,$v">
@@ -143,6 +144,24 @@
 							<span>Board :</span><b><a href="{getUrl('', 'mid', $document->get('mid'))}"><strong style="color:#444">{$document->get('module_title')}</strong></a></b>
 						</span>
 						<span class="line_right" cond="!$mi->show_cate && $document->get('category_srl')" onclick="showUpdateExtraModal(this, {$document->document_srl}, {$document->get('category_srl')}, 'category')" style="cursor:pointer"|cond="$document->isGranted() && $use_category_update"><span>Category :</span><b style="text-decoration:underline; text-underline-position:under"|cond="$document->isGranted() && $use_category_update"> {$category_list[$document->get('category_srl')]->title}</b></span>
+
+						<!-- 여기에 평점 표시 부분 추가 -->
+						<block cond="!$mi->star_point ==''">
+							{@
+								$oStarPointModel = getModel('starpoint');
+								$total_point = $oStarPointModel->getDocumentRatedTotalPoint($document->document_srl);
+							}
+							<!--@if($total_point->avg > 0)-->
+								<span cond="!$mi->star_user == ''" class="starpoint">
+									<span>평점 :</span>
+									<span cond="$mi->star_user == 'all' || $mi->star_user == 'point'" class="sp_score">{number_format($total_point->avg, 1)}점</span>
+									<span cond="$mi->star_user == 'all' || $mi->star_user == 'star'" class="starRating pr_tooltip" pr_color="dark" pr_position="b_right" title="{number_format($total_point->avg, 1)}점">
+										<span style="width:{$total_point->avg*20}%">{number_format($total_point->avg, 1)}</span>
+									</span>
+								</span>
+							<!--@end-->
+						</block>
+
 						<a cond="$mi->link_board && $document->isEditable()" class="link_modify" href="{getUrl('', 'mid', $mid, 'act','dispBoardWrite','document_srl',$document->document_srl,'comment_srl','')}"> {$lang->cmd_modify}</a>
 					</div>
 					<div class="InfoRight">
@@ -178,8 +197,12 @@
 						$comments_list = $document->getComments();
 						$comments_cl = $document->getCommentCount() > $mi->comment_lineno;
 					}
-					<!--@if(!$mi->comment_order == '')-->{@$comments_list = array_reverse($comments_list);}<!--@else-->{@$comments_list = array_slice($comments_list, -$mi->comment_lineno, $mi->comment_lineno);}<!--@end-->
-					{@$j = 0}
+					<!--@if($mi->comment_order != '')-->
+						{@ $comments_list = array_reverse((array)$comments_list); }
+					<!--@else-->
+						{@ $comments_list = array_slice((array)$comments_list, -$mi->comment_lineno, $mi->comment_lineno); }
+					<!--@end-->
+					{@ $j = 0; }
 					<!--@if($document->getCommentCount())-->
 						<div class="CommArea" <!--@if($comments_cl)-->style="margin-top:15px;"<!--@end-->>
 							<a cond="$comments_cl" href="{getUrl('document_srl', $document->document_srl)}#{$document->document_srl}_comment">

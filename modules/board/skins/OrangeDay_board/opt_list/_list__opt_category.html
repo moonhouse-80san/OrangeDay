@@ -12,7 +12,7 @@
 		{@ $cate_list[$current_key]->children[] = $val }
 	<!--@end-->
 <!--@end-->
-
+<div class="mhfold board" style="margin-bottom:10px"></div>
 <div cond="$mi->category_folder ==''" class="cTab circle">
 	<a href="{getUrl('category','','page','')}" class="ctDep1<!--@if(!$category)--> on<!--@end-->"><span>{$lang->total}</span></a>
 	<block loop="$cate_list=>$key,$val">

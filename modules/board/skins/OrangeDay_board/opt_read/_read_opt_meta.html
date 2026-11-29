@@ -17,9 +17,10 @@
 							<a cond="$module_info->display_author!='N' && $oDocument->getMemberSrl()" href="#popup_menu_area" class="member_{$oDocument->get('member_srl')}" onclick="return false">{$oDocument->getNickName()}</a>
 						</div>
 						<span class="od_date" cond="$mi->read_meta_ip == 'use'">{$oDocument->getIpaddress()}</span>
+						<small cond="!$mi->flag_user ==''" class="m_no">{IPFlag::getCountryCode($oDocument->variables['ipaddress'])}</small>
 					</li>
 				<!--@end-->
-				<li>
+				<li class="bd-all">
 					<!--@if($mi->read_meta_date == 'use')-->
 						<span class="od_date" cond="$oDocument->get('regdate') != $oDocument->get('last_update')">{getTimeGap($oDocument->get('last_update'), "Y.m.d - H:i")}</span>
 						<span class="" cond="$oDocument->get('regdate') != $oDocument->get('last_update')"><i class='bx bxs-chevron-left' ></i></span>
@@ -30,7 +31,19 @@
 						<span class="count" cond="$oDocument->getCommentCount()"><i class='bx bxs-message-rounded-dots'></i>&nbsp;{$oDocument->getCommentCount()}</span>
 						<span class="count" cond="$oDocument->get('voted_count')!=0"><i class='bx bxs-heart'></i>&nbsp;{$oDocument->get('voted_count')}</span>
 					<!--@end-->
-
+					<!-- 여기에 평점 표시 부분 추가 -->
+					<block cond="!$mi->star_point =='' && !$mi->starpoint_list == ''">
+						{@
+							$oStarPointModel = getModel('starpoint');
+							$total_point = $oStarPointModel->getDocumentRatedTotalPoint($oDocument->document_srl);
+						}
+						<!--@if($total_point->avg > 0)-->
+						<span class="starpoint count">
+							<span class="score">평점 : {number_format($total_point->avg, 1)}점</span>
+							<span class="starRating pr_tooltip" pr_color="dark" pr_position="t_right" title="{number_format($total_point->avg, 1)}점" style="margin-left:5px"><span style="width:{$total_point->avg*20}%">{number_format($total_point->avg, 1)}</span></span>
+						</span>
+						<!--@end-->
+					</block>
 					<!--게시물 주소 복사-->
 					<span cond="!$mi->url_copy=='N' && !$mo" class="sbtn_mini sbtn-{$mi->url_copy_color} pr_tooltip" pr_color="dark" pr_position="t_left" title="클릭하면 주소가 복사됩니다." style="padding:3px 5px; margin-left:20px">
 						<a onclick="copyUrl()" class="sbtna" style="font-size:12px"><i class='bx bx-copy'></i> 게시물 주소복사</a>

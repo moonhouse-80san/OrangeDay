@@ -73,7 +73,7 @@
 			$cell3 = 3;$cell4 = 4;$cell5 = 4;$cell6 = 5;$cell7 = 6;$cell8 = 7;$cell9 = 8;
 		endif;
 	}
-	<!--@elseif($oi->layout =='Oday_blog')-->
+	<!--@elseif($oi->layout =='OrangeDay_blog_layout')-->
 		{@
 			$oi = $layout_info;
 			if(!$oi->gnb_width) $oi->gnb_width = '180';
@@ -288,17 +288,17 @@
 	.ttdiv { width:var(--cellWidth); padding:10px 0; margin-top:10px; font-size:.85em; text-align:center; background-color:var(--oday_listBgColor); border-radius:10px}
 </style>
 
-<!--@if($oi->layout =='Oday_blog')-->
+<!--@if($oi->layout =='OrangeDay_blog_layout')-->
 	{@
 
 	}
 <!--@end-->
 
-<!--@if(($oi->layout_align && $oi->layout =='Oday_blog' && $oi->layout_align =='full') || (!$oi->layout_align && $mi->page_align=='full'))-->
+<!--@if(($oi->layout_align && $oi->layout =='OrangeDay_blog_layout' && $oi->layout_align =='full') || (!$oi->layout_align && $mi->page_align=='full'))-->
 	<style>
 		.ttdiv { border:1px solid #f00;}
 		:root {
-			--cellWidth : calc(100vw <!--@if($oi->layout =='Oday_blog')--> - {$gallWidthMinus}px <!--@end--> - {$bodyscroll}px);
+			--cellWidth : calc(100vw <!--@if($oi->layout =='OrangeDay_blog_layout')--> - {$gallWidthMinus}px <!--@end--> - {$bodyscroll}px);
 		}
 		.box, .boxsize { width:calc(((var(--cellWidth) - 2px) / {$cell9}) - {$mi->gall_cell_gap}px); }
 		.wrapGall.changeWidth .boxsize2 { width:calc((((var(--cellWidth) - 2px) / {$cell9}) * 2) - {$mi->gall_cell_gap}px); }

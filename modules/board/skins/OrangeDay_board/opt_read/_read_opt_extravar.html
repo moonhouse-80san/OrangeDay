@@ -10,8 +10,25 @@
 	<div id="exOut" cond="$oDocument->isExtraVarsExists() && (!$oDocument->isSecret() || $oDocument->isGranted())">
 		<table border="1" cellspacing="0" summary="Extra Form Output" class="tbl_rymix">
 			<tr loop="$oDocument->getExtraVars() => $key,$val" cond="$val->getValueHTML()">
-				<th scope="row">{$val->name}</th>
-				<td>{$val->getValueHTML()|noescape}</td>
+				<!--// 확장변수명이 _rh, _wrh로 끝날때 숨김처리 하기(관리자는 예외) -->
+				{@
+					$match1 = preg_match('/_rh$/is', $val->eid);
+					$match2 = preg_match('/_wrh$/is', $val->eid);
+				}
+				<!--@if(($match1 != 1 && $match2 != 1) || $grant->is_admin || $oDocument->isEditable())-->
+					<th scope="row">{$val->name}</th>
+					<td cond="$val->eid!=$mi->dhidden">{$val->getValueHTML()|noescape}</td>
+				<!--@end-->
+
+				<!-- 지정 날 후 숨김 처리 -->
+				{@ if(!isset($mi->dh_days)) $mi->dh_days = '5' }
+				<td cond="$val->eid==$mi->dhidden && ($oDocument->isGranted() || (time() - $oDocument->getRegdate('U') < $mi->dh_days*24*60*60))">
+					{$val->getValueHTML()|noescape}
+					<span cond="$oDocument->isGranted() && (time() - $oDocument->getRegdate('U') >= $mi->dh_days*24*60*60)" style="color:#f00; font-size:0.9em;">&nbsp;-&nbsp;{$mi->dh_days}일 경과 비공개 처리됨</span>
+				</td>
+				<td cond="$val->eid==$mi->dhidden && !$oDocument->isGranted() && (time() - $oDocument->getRegdate('U') >= $mi->dh_days*24*60*60)">
+					<span style="color:#999;">{$mi->dh_text}</span>
+				</td>
 			</tr>
 		</table>
 	</div>

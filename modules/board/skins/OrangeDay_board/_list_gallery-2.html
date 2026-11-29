@@ -122,7 +122,7 @@
 				endif;
 			endif;
 		}
-	<!--@elseif($oi->layout =='Oday_blog')-->
+	<!--@elseif($oi->layout =='OrangeDay_blog_layout')-->
 		{@
 			if($oi->layout_align =='full') :
 				$gallWidthMinus = $oi->gnb_width;
@@ -144,7 +144,7 @@
 		<!--@if($oi->layout =='Oday_horizon')-->
 			호라이즌 {$oi->site_wing_width} / {$oi->site_wing_gap} / {$side}<br />
 		<!--@end-->
-		<!--@if($oi->layout =='Oday_blog')-->
+		<!--@if($oi->layout =='OrangeDay_blog_layout')-->
 			블로그{$oi->gnb_width}<br />
 		<!--@end-->
 		gallWidth / {$gallWidth} / {$gallWidthMinus}
@@ -154,7 +154,7 @@
 		<!--@if($oi->layout =='Oday_horizon')-->
 			호라이즌 {$oi->site_wing_width} / {$oi->site_wing_gap} /  {$side} / {$force} <br />
 		<!--@end-->
-		<!--@if($oi->layout =='Oday_blog')-->
+		<!--@if($oi->layout =='OrangeDay_blog_layout')-->
 			블로그{$oi->gnb_width}<br />
 		<!--@end-->
 		gallWidth / {$gallWidth} / {$gallWidthMinus}
@@ -436,7 +436,7 @@
 			.searchBox div.sort a.viewOne,
 			.searchBox div.sort a.viewTwo { display:none ;}
 		}
-	<!--@elseif($oi->layout =='Oday_blog')-->
+	<!--@elseif($oi->layout =='OrangeDay_blog_layout')-->
 		<!--@if($oi->layout_align=='left' || $oi->layout_align=='center')-->
 			:root {
 				--cellWidth : calc({$oi->layout_width}px - {$mi->layout_gap}px - 10px); /* 3px 스크롤바 폭 */
